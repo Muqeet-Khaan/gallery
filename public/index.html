@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amna &amp; Muqeet — Our Memory Album</title>
+  <meta name="description" content="Every little moment with you became a memory worth keeping forever." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Gentle Floating Hearts Background -->
+  <div id="floating-hearts-bg" aria-hidden="true"></div>
+
+  <!-- Subtle Heart Cursor Trail (desktop) -->
+  <div id="cursor-hearts-layer" aria-hidden="true"></div>
+
+  <!-- Private Access Lock Screen -->
+  <section id="lock-screen" class="lock-screen hidden" aria-label="Private Album Access">
+    <div class="lock-card">
+      <div class="lock-heart-emblem" aria-hidden="true">♡</div>
+      <p class="lock-kicker">Private Digital Gift</p>
+      <h1 class="lock-title">Amna &amp; Muqeet</h1>
+      <p class="lock-subtitle">For Amna's Eyes Only ♡ Enter our secret passcode to open our memory album.</p>
+      <form id="unlock-form" class="unlock-form">
+        <input
+          id="unlock-passcode"
+          type="password"
+          placeholder="Enter secret passcode..."
+          autocomplete="current-password"
+          required
+        />
+        <button type="submit" class="btn-romantic">Unlock Our Memories ♡</button>
+      </form>
+      <p id="unlock-error" class="unlock-error hidden" role="alert"></p>
+    </div>
+  </section>
+
+  <!-- Main Application Shell -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Top Floating Utility Bar -->
+    <header class="top-bar">
+      <button id="brand-home-btn" class="brand-pill" type="button" title="Back to Our Love Letter">
+        <span class="brand-heart">♡</span>
+        <span class="brand-name">Amna &amp; Muqeet</span>
+      </button>
+
+      <div class="top-actions">
+        <button id="music-toggle-btn" class="pill-btn" type="button" aria-pressed="false" title="Play or pause romantic music">
+          <span class="music-icon" id="music-icon">♪</span>
+          <span id="music-label">Play Music</span>
+        </button>
+
+        <button id="open-studio-btn" class="pill-btn pill-btn-soft" type="button" title="Upload, organize, and manage memories">
+          <span>✎</span>
+          <span>Memory Studio</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: HOMEPAGE — THE LOVE LETTER -->
+    <main id="home-view" class="home-view">
+      <section class="hero-section">
+        <div class="hero-sparkles" aria-hidden="true">
+          <span class="sparkle s1">✦</span>
+          <span class="sparkle s2">✿</span>
+          <span class="sparkle s3">✦</span>
+          <span class="sparkle s4">❀</span>
+        </div>
+
+        <p class="album-kicker">Amna &amp; Muqeet — Our Memory Album</p>
+        <h1 class="hero-title">Amna &amp; Muqeet</h1>
+        <p class="hero-subtitle">Our Little Universe of Memories ♡</p>
+        <p class="hero-tagline">Every little moment with you became a memory worth keeping forever.</p>
+
+        <!-- Love Letter Card -->
+        <article class="love-letter-card" aria-label="A Love Letter from Muqeet to Amna">
+          <div class="letter-tape tape-left" aria-hidden="true"></div>
+          <div class="letter-tape tape-right" aria-hidden="true"></div>
+
+          <div class="letter-header-ornament" aria-hidden="true">
+            <span class="ornament-line"></span>
+            <span class="ornament-heart">♡</span>
+            <span class="ornament-line"></span>
+          </div>
+
+          <div class="letter-body">
+            <p>
+              Amna apko pata hai i was never attracted by your looks at the first place when i met you i had a feeling i have never felt before indeed you are the <mark class="love-highlight">prettiest girl in the whole planet</mark> but that wasnt the reason i proposed you i felt <mark class="love-highlight">something so magical so special around you</mark>
+            </p>
+            <p>
+              <mark class="love-highlight">apke sath aik aik second special lagta tha</mark> apki batien apko niharna apke bare me sochna apse bat krna that was all i used to do i still remember when you said to me you are a gem muqeet i wish we have met more sooner and <mark class="love-highlight">we are soulmates</mark> if wouldnt have met through school we would have met by any other means
+            </p>
+            <p>
+              you were not just a girl to me amna <mark class="love-highlight">i felt home in you my everything</mark> i made this little website took me around more than a week jabh mene apko bola tha me banaonga apke liye tabse i was working on it
+            </p>
+          </div>
+
+          <div class="letter-footer">
+            <div class="letter-heart-illustration" aria-hidden="true">
+              <svg viewBox="0 0 64 40" width="56" height="35" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22 33C22 33 6 22.5 6 12.5C6 7.8 9.8 4 14.5 4C17.6 4 20.3 5.7 22 8.2C23.7 5.7 26.4 4 29.5 4C34.2 4 38 7.8 38 12.5C38 22.5 22 33 22 33Z" fill="#F8BBD0" stroke="#C94F7C" stroke-width="1.8"/>
+                <path d="M44 27C44 27 34 20.4 34 14C34 11 36.4 8.6 39.4 8.6C41.4 8.6 43.1 9.7 44 11.3C44.9 9.7 46.6 8.6 48.6 8.6C51.6 8.6 54 11 54 14C54 20.4 44 27 44 27Z" fill="#FCE4EC" stroke="#E88EAD" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <p class="letter-signature">Forever Yours, Muqeet ♡</p>
+          </div>
+        </article>
+
+        <!-- Transition to Album -->
+        <div class="transition-block">
+          <p class="transition-quote">"And these are the little moments that made my world beautiful..."</p>
+          <button id="open-album-btn" class="btn-romantic btn-romantic-lg" type="button">
+            Open Our Memories ♡
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: THE 10-PAGE MEMORY ALBUM -->
+    <main id="album-view" class="album-view hidden">
+      <!-- Album Progress Bar -->
+      <div class="album-progress-wrap">
+        <div class="album-progress-meta">
+          <span id="page-indicator-text">Memory Page 1 of 10</span>
+          <span id="album-explored-text">10% explored ♡</span>
+        </div>
+        <div class="album-progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1">
+          <div id="album-progress-fill" class="album-progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Page Header -->
+      <section class="album-page-header">
+        <div class="page-header-top">
+          <button id="back-home-top-btn" class="btn-soft-link" type="button">← Back to Home</button>
+          <span id="page-count-badge" class="page-count-badge">0 memories on this page</span>
+        </div>
+
+        <div class="page-title-row">
+          <h2 id="page-title" class="page-title">The Beginning of Us ♡</h2>
+          <button id="edit-page-title-btn" class="icon-edit-btn" type="button" title="Edit page title &amp; subtitle">✎</button>
+        </div>
+        <p id="page-subtitle" class="page-subtitle">Where two souls found home in each other.</p>
+
+        <!-- Inline Page Title Editor -->
+        <form id="page-title-editor" class="page-title-editor hidden">
+          <input id="edit-page-title-input" type="text" maxlength="100" placeholder="Page title..." required />
+          <input id="edit-page-subtitle-input" type="text" maxlength="200" placeholder="Short emotional subtitle..." />
+          <div class="editor-actions">
+            <button type="submit" class="btn-romantic btn-sm">Save</button>
+            <button type="button" id="cancel-page-edit-btn" class="btn-soft-link btn-sm">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Scrapbook Gallery Grid -->
+      <section id="gallery-container" class="gallery-container" aria-live="polite"></section>
+
+      <!-- Empty State when no media has been uploaded to this page yet -->
+      <section id="empty-page-state" class="empty-page-state hidden">
+        <div class="empty-card">
+          <div class="empty-heart" aria-hidden="true">♡</div>
+          <h3>This memory page is waiting for your moments</h3>
+          <p>
+            Upload your photos and videos in <strong>Memory Studio</strong> and click
+            <em>Auto-Distribute Across 10 Pages</em> to fill your 265 memories evenly across the album.
+          </p>
+          <button id="empty-open-studio-btn" class="btn-romantic" type="button">Open Memory Studio ♡</button>
+        </div>
+      </section>
+
+      <!-- Page Navigation Controls -->
+      <nav class="album-pagination" aria-label="Album Page Navigation">
+        <button id="prev-page-btn" class="btn-nav" type="button">← Previous Page</button>
+
+        <div id="page-dots" class="page-dots" role="tablist" aria-label="Jump to memory page"></div>
+
+        <button id="next-page-btn" class="btn-nav btn-nav-primary" type="button">Next Page →</button>
+      </nav>
+
+      <!-- Final Page Emotional Section (Shown on Page 10) -->
+      <section id="forever-section" class="forever-section hidden" aria-label="A Forever Message">
+        <div class="forever-card">
+          <div class="forever-heart-pulse" aria-hidden="true">♡</div>
+          <h2 class="forever-heading">And If I Could Choose Again, I'd Still Choose You ♡</h2>
+          <p class="forever-text">
+            Amna, these are just a few of the moments we have shared, but there are so many more memories I want to make with you. I hope one day we look back at all of this and smile at how beautiful our little story has been. Thank you for being my home, my happiness, and my favorite person. This album is just a small piece of everything you mean to me.
+          </p>
+          <div class="forever-signoff">
+            <p class="forever-names">Amna ♡ Muqeet</p>
+            <p class="forever-sub">Our story is still being written...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Floating Back to Our Story Button -->
+      <button id="floating-story-btn" class="floating-story-btn" type="button" title="Return to the Love Letter">
+        ♡ Back to Our Story
+      </button>
+    </main>
+  </div>
+
+  <!-- LIGHTBOX MODAL (Photos & Videos) -->
+  <div id="lightbox-modal" class="lightbox-modal hidden" role="dialog" aria-modal="true" aria-label="Memory Viewer">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-content">
+      <button id="lightbox-close-btn" class="lightbox-close" type="button" aria-label="Close viewer">✕</button>
+      <button id="lightbox-prev-btn" class="lightbox-arrow lightbox-prev" type="button" aria-label="Previous memory">‹</button>
+      <button id="lightbox-next-btn" class="lightbox-arrow lightbox-next" type="button" aria-label="Next memory">›</button>
+
+      <div id="lightbox-media-stage" class="lightbox-media-stage"></div>
+
+      <div class="lightbox-caption-bar">
+        <p id="lightbox-caption-display" class="lightbox-caption-display"></p>
+        <div class="lightbox-caption-controls">
+          <input id="lightbox-caption-input" type="text" maxlength="240" placeholder="Add a sweet caption for this memory..." />
+          <button id="lightbox-save-caption-btn" class="btn-romantic btn-sm" type="button">Save Caption</button>
+        </div>
+        <div class="quick-captions">
+          <button type="button" class="quick-cap-chip" data-cap="One of my favorite moments with you ♡">One of my favorite moments with you ♡</button>
+          <button type="button" class="quick-cap-chip" data-cap="I wish we could relive this day.">I wish we could relive this day.</button>
+          <button type="button" class="quick-cap-chip" data-cap="You made this moment special.">You made this moment special.</button>
+          <button type="button" class="quick-cap-chip" data-cap="My favorite girl, always.">My favorite girl, always.</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEMORY STUDIO MODAL (Upload, Distribute, Rearrange, Replace, Privacy) -->
+  <div id="studio-modal" class="studio-modal hidden" role="dialog" aria-modal="true" aria-label="Memory Studio">
+    <div class="studio-backdrop" id="studio-backdrop"></div>
+    <div class="studio-panel">
+      <header class="studio-header">
+        <div>
+          <h2 class="studio-title">Memory Studio ♡</h2>
+          <p class="studio-subtitle">Upload your photos &amp; videos, organize pages, edit captions, and manage privacy.</p>
+        </div>
+        <button id="close-studio-btn" class="lightbox-close" type="button" aria-label="Close Memory Studio">✕</button>
+      </header>
+
+      <div class="studio-tabs" role="tablist">
+        <button class="studio-tab active" data-tab="upload" type="button">1. Upload &amp; Distribute</button>
+        <button class="studio-tab" data-tab="organize" type="button">2. Organize &amp; Edit</button>
+        <button class="studio-tab" data-tab="music" type="button">3. Music &amp; Privacy</button>
+      </div>
+
+      <!-- TAB 1: UPLOAD & DISTRIBUTE -->
+      <section id="tab-upload" class="studio-tab-panel active">
+        <div class="stats-banner">
+          <div>
+            <strong id="studio-total-count">0</strong>
+            <span>Total Memories</span>
+          </div>
+          <div>
+            <strong>10</strong>
+            <span>Album Pages</span>
+          </div>
+          <div>
+            <strong id="studio-avg-count">0</strong>
+            <span>Avg per Page</span>
+          </div>
+        </div>
+
+        <div id="drop-zone" class="drop-zone" tabindex="0">
+          <input id="file-input" type="file" multiple accept="image/*,video/*" class="hidden" />
+          <div class="drop-zone-icon">♡</div>
+          <h3>Drag &amp; Drop Photos or Videos Here</h3>
+          <p>Select up to 265+ photos &amp; videos at once — they will be saved and evenly distributed across your 10 pages.</p>
+          <div class="drop-zone-options">
+            <label class="checkbox-label">
+              <input id="auto-distribute-checkbox" type="checkbox" checked />
+              <span>Automatically distribute evenly across all 10 pages</span>
+            </label>
+          </div>
+          <button id="browse-files-btn" class="btn-romantic" type="button">Choose Photos &amp; Videos</button>
+        </div>
+
+        <div id="upload-progress-box" class="upload-progress-box hidden">
+          <div class="upload-progress-text">
+            <span id="upload-status-label">Uploading memories...</span>
+            <span id="upload-count-label">0 / 0</span>
+          </div>
+          <div class="album-progress-track">
+            <div id="upload-progress-fill" class="album-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="distribute-row">
+          <div>
+            <h4>Evenly Distribute Existing Memories</h4>
+            <p class="muted-text">Balances all uploaded items evenly across Pages 1–10 (e.g. 265 items → ~27 per page, each shown once).</p>
+          </div>
+          <button id="redistribute-btn" class="btn-soft-link" type="button">Auto-Distribute Now ♡</button>
+        </div>
+
+        <div id="page-distribution-summary" class="page-distribution-summary"></div>
+      </section>
+
+      <!-- TAB 2: ORGANIZE & EDIT -->
+      <section id="tab-organize" class="studio-tab-panel hidden">
+        <div class="organize-toolbar">
+          <label for="studio-page-select">Viewing Page:</label>
+          <select id="studio-page-select"></select>
+        </div>
+        <div id="studio-items-list" class="studio-items-list"></div>
+      </section>
+
+      <!-- TAB 3: MUSIC & PRIVACY -->
+      <section id="tab-music" class="studio-tab-panel hidden">
+        <div class="settings-card">
+          <h3>Romantic Background Music ♪</h3>
+          <p class="muted-text">
+            A gentle built-in romantic piano melody plays when the visitor clicks <strong>Play Music</strong>.
+            You can also upload your own favorite song (.mp3, .m4a, .wav, .ogg). Music never autoplays.
+          </p>
+          <div class="music-settings-row">
+            <span id="current-music-status" class="status-pill">Using Built-in Romantic Piano ♡</span>
+            <div class="music-settings-actions">
+              <input id="music-file-input" type="file" accept="audio/*" class="hidden" />
+              <button id="upload-music-btn" class="btn-romantic btn-sm" type="button">Upload Custom Song</button>
+              <button id="remove-music-btn" class="btn-soft-link btn-sm hidden" type="button">Use Built-in Piano</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3>Private Access Protection</h3>
+          <p class="muted-text">
+            Keep this personal gift private so only Amna (with the passcode or private link) can open it.
+          </p>
+          <form id="privacy-form" class="privacy-form">
+            <label class="checkbox-label">
+              <input id="privacy-enabled-checkbox" type="checkbox" />
+              <span>Require passcode to view album</span>
+            </label>
+            <div class="privacy-input-row">
+              <input id="privacy-passcode-input" type="password" placeholder="Set or update secret passcode..." />
+              <button type="submit" class="btn-romantic btn-sm">Save Privacy Settings</button>
+            </div>
+          </form>
+          <div id="share-link-box" class="share-link-box">
+            <label>Private Share Link (bypasses passcode when shared directly):</label>
+            <div class="share-link-row">
+              <input id="private-share-link" type="text" readonly />
+              <button id="copy-share-link-btn" class="btn-soft-link btn-sm" type="button">Copy Link</button>
+            </div>
+          </div>
+          <p id="privacy-feedback" class="privacy-feedback hidden"></p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Hidden file input for replacing a single memory -->
+  <input id="replace-file-input" type="file" accept="image/*,video/*" class="hidden" />
+
+  <script src="/music.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "amna-muqeet-memory-album",
+  "version": "1.0.0",
+  "description": "Amna & Muqeet — Our Memory Album: A romantic digital scrapbook and photo/video album.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "import": "node scripts/import-media.js"
+  },
+  "keywords": [
+    "memory-album",
+    "scrapbook",
+    "gallery",
+    "romantic"
+  ],
+  "license": "MIT"
+}
