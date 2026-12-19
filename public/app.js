@@ -3,10 +3,11 @@
     album: null,
     staticMode: false,
     currentPage: 1,
-    view: 'home', // 'home' | 'album'
+    view: 'home', // 'home' | 'album' | 'final-note' | 'second-final-note' | 'final-question'
     lightboxIndex: -1,
     currentPageItems: [],
-    replaceTargetId: null
+    replaceTargetId: null,
+    noClickCount: 0
   };
 
   // DOM helpers
@@ -219,6 +220,8 @@
     if (state.view === 'home') {
       const homeSrc = state.album.music?.src || '/media/hona-tha-pyar.mp3';
       window.romanticMusic.playTrack(homeSrc);
+    } else if (state.view === 'album' && state.album.pageMusic?.[String(state.currentPage)]) {
+      window.romanticMusic.playTrack(state.album.pageMusic[String(state.currentPage)].src);
     } else {
       const albumSrc = state.album.albumMusic?.src || '/media/laila.mp3';
       window.romanticMusic.playTrack(albumSrc);
@@ -245,10 +248,24 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  function showSecondFinalNote() {
+    state.view = 'second-final-note';
+    renderView();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showFinalQuestion() {
+    state.view = 'final-question';
+    renderView();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   function renderView() {
     $('home-view').classList.toggle('hidden', state.view !== 'home');
     $('album-view').classList.toggle('hidden', state.view !== 'album');
     $('final-note-view').classList.toggle('hidden', state.view !== 'final-note');
+    $('second-final-note-view').classList.toggle('hidden', state.view !== 'second-final-note');
+    $('final-question-view').classList.toggle('hidden', state.view !== 'final-question');
 
     if (state.view === 'album') {
       renderAlbumPage();
@@ -715,6 +732,46 @@
     });
     $('final-back-album-btn').addEventListener('click', () => showAlbum(10));
     $('final-back-home-btn').addEventListener('click', showHome);
+    $('final-next-note-btn').addEventListener('click', showSecondFinalNote);
+    $('second-final-back-btn').addEventListener('click', showFinalNote);
+    $('second-final-home-btn').addEventListener('click', showHome);
+    $('second-final-next-btn').addEventListener('click', showFinalQuestion);
+    $('question-back-btn').addEventListener('click', showSecondFinalNote);
+    $('question-home-btn').addEventListener('click', showHome);
+
+    $('question-no-btn').addEventListener('click', () => {
+      state.noClickCount++;
+      const noBtn = $('question-no-btn');
+      const yesBtn = $('question-yes-btn');
+      const playground = $('question-playground');
+
+      if (state.noClickCount >= 10) {
+        noBtn.classList.add('hidden');
+        yesBtn.classList.add('yes-forward');
+        $('question-only-yes-msg').classList.remove('hidden');
+        if (window.romanticMusic) {
+          window.romanticMusic.playTrack('/media/question-song.mp3');
+        }
+        return;
+      }
+
+      noBtn.classList.add('moving');
+      const maxX = Math.max(12, playground.clientWidth - noBtn.offsetWidth - 16);
+      const maxY = Math.max(12, playground.clientHeight - noBtn.offsetHeight - 16);
+      const nextX = Math.floor(12 + Math.random() * maxX);
+      const nextY = Math.floor(12 + Math.random() * maxY);
+      noBtn.style.left = `${nextX}px`;
+      noBtn.style.top = `${nextY}px`;
+    });
+
+    $('question-yes-btn').addEventListener('click', () => {
+      $('question-no-btn').classList.add('hidden');
+      $('question-yes-btn').classList.add('yes-forward');
+      $('question-yes-accepted').classList.remove('hidden');
+      if (window.romanticMusic) {
+        window.romanticMusic.playTrack('/media/question-song.mp3');
+      }
+    });
 
     // Editable Page Title
     $('edit-page-title-btn').addEventListener('click', () => {

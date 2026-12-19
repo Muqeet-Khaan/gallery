@@ -1,10 +1,26 @@
 (function () {
   class RomanticMusicPlayer {
     constructor() {
-      this.audioEl = null;
-      this.desiredSrc = null;
+      this.audioEl = new Audio('/media/hona-tha-pyar.mp3');
+      this.audioEl.loop = true;
+      this.audioEl.volume = 0.55;
+      this.audioEl.preload = 'auto';
+      this.audioEl.autoplay = true;
+      this.audioEl.dataset.src = '/media/hona-tha-pyar.mp3';
+      this.desiredSrc = '/media/hona-tha-pyar.mp3';
       this.pendingInteraction = false;
+
+      this._attemptPlay();
       this._bindUnlockRetry();
+    }
+
+    _attemptPlay() {
+      const promise = this.audioEl.play();
+      if (promise && typeof promise.catch === 'function') {
+        promise.catch(() => {
+          this.pendingInteraction = true;
+        });
+      }
     }
 
     _bindUnlockRetry() {
@@ -14,7 +30,7 @@
           this.playTrack(this.desiredSrc);
         }
       };
-      ['pointerdown', 'keydown', 'touchstart'].forEach((evt) => {
+      ['pointerdown', 'keydown', 'touchstart', 'click', 'scroll'].forEach((evt) => {
         document.addEventListener(evt, retry, { passive: true });
       });
     }
@@ -32,25 +48,13 @@
       }
       this.desiredSrc = src;
 
-      if (!this.audioEl) {
-        this.audioEl = new Audio();
-        this.audioEl.loop = true;
-        this.audioEl.volume = 0.55;
-      }
-
       if (this.audioEl.dataset.src !== src) {
         this.audioEl.pause();
         this.audioEl.src = src;
         this.audioEl.dataset.src = src;
       }
 
-      const promise = this.audioEl.play();
-      if (promise && typeof promise.catch === 'function') {
-        promise.catch(() => {
-          // Browser blocked unmuted autoplay before first gesture; start immediately on first interaction
-          this.pendingInteraction = true;
-        });
-      }
+      this._attemptPlay();
     }
 
     stop() {

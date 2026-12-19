@@ -1515,3 +1515,56 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Final Question Playground */
+.question-playground {
+  position: relative;
+  margin-top: 26px;
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(252, 228, 236, 0.35);
+  border: 1.5px dashed var(--blush-pink);
+  overflow: hidden;
+}
+
+.question-no-btn {
+  transition: left 0.22s ease, top 0.22s ease, transform 0.2s ease;
+}
+
+.question-no-btn.moving {
+  position: absolute;
+  z-index: 3;
+}
+
+.yes-forward {
+  transform: scale(1.18);
+  box-shadow: 0 16px 38px rgba(201, 79, 124, 0.42);
+  animation: gentlePulse 1.6s ease-in-out infinite;
+}
+
+.question-only-yes-msg {
+  margin: 22px 0 0;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: linear-gradient(120deg, rgba(252, 228, 236, 0.95), rgba(237, 231, 246, 0.9));
+  border: 1.5px solid var(--rose-pink);
+  color: var(--deep-rose);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.28rem;
+  font-weight: 700;
+  text-align: center;
+  animation: fadeSlideIn 0.4s ease;
+}
+
+.question-yes-accepted {
+  margin-top: 24px;
+  text-align: center;
+  animation: fadeSlideIn 0.45s ease;
+}

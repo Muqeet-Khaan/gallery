@@ -2706,5 +2706,27 @@
   "albumMusic": {
     "src": "/media/laila.mp3",
     "name": "Laila"
+  },
+  "pageMusic": {
+    "5": {
+      "src": "/media/kalyani.mp3",
+      "name": "Kalyani"
+    },
+    "6": {
+      "src": "/media/tu-chahiye.mp3",
+      "name": "Tu Chahiye"
+    },
+    "8": {
+      "src": "/media/main-tera-ban-jaunga.mp3",
+      "name": "Main Tera Ban Jaunga"
+    },
+    "9": {
+      "src": "/media/gerua.mp3",
+      "name": "Gerua"
+    },
+    "10": {
+      "src": "/media/jeena-jeena.mp3",
+      "name": "Jeena Jeena"
+    }
   }
 }
