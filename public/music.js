@@ -1,7 +1,8 @@
 (function () {
   class RomanticMusicPlayer {
     constructor() {
-      this.audioEl = new Audio('/media/hona-tha-pyar.mp3');
+      const existing = document.getElementById('bg-music-el');
+      this.audioEl = existing || new Audio('/media/hona-tha-pyar.mp3');
       this.audioEl.loop = true;
       this.audioEl.volume = 0.55;
       this.audioEl.preload = 'auto';
@@ -11,10 +12,13 @@
       this.pendingInteraction = false;
 
       this._attemptPlay();
+      window.addEventListener('DOMContentLoaded', () => this._attemptPlay(), { once: true });
+      window.addEventListener('load', () => this._attemptPlay(), { once: true });
       this._bindUnlockRetry();
     }
 
     _attemptPlay() {
+      if (!this.audioEl) return;
       const promise = this.audioEl.play();
       if (promise && typeof promise.catch === 'function') {
         promise.catch(() => {

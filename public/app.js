@@ -382,8 +382,9 @@
     // Pagination buttons & dots
     $('prev-page-btn').disabled = pageNum <= 1;
     const nextBtn = $('next-page-btn');
-    nextBtn.disabled = false;
-    nextBtn.textContent = pageNum >= 10 ? 'One Last Note ♡ →' : 'Next Page →';
+    nextBtn.classList.toggle('hidden', pageNum >= 10);
+    nextBtn.disabled = pageNum >= 10;
+    nextBtn.textContent = 'Next Page →';
 
     const dots = $('page-dots');
     dots.innerHTML = '';
@@ -728,8 +729,8 @@
     });
     $('next-page-btn').addEventListener('click', () => {
       if (state.currentPage < 10) showAlbum(state.currentPage + 1);
-      else showFinalNote();
     });
+    $('page10-last-note-btn').addEventListener('click', showFinalNote);
     $('final-back-album-btn').addEventListener('click', () => showAlbum(10));
     $('final-back-home-btn').addEventListener('click', showHome);
     $('final-next-note-btn').addEventListener('click', showSecondFinalNote);
