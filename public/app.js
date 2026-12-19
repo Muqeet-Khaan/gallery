@@ -214,6 +214,17 @@
     renderView();
   }
 
+  function syncSongForView() {
+    if (!state.album || !window.romanticMusic) return;
+    if (state.view === 'home') {
+      const homeSrc = state.album.music?.src || '/media/hona-tha-pyar.mp3';
+      window.romanticMusic.playTrack(homeSrc);
+    } else {
+      const albumSrc = state.album.albumMusic?.src || '/media/laila.mp3';
+      window.romanticMusic.playTrack(albumSrc);
+    }
+  }
+
   // View Switching
   function showHome() {
     state.view = 'home';
@@ -228,15 +239,21 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  function showFinalNote() {
+    state.view = 'final-note';
+    renderView();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   function renderView() {
-    if (state.view === 'home') {
-      $('home-view').classList.remove('hidden');
-      $('album-view').classList.add('hidden');
-    } else {
-      $('home-view').classList.add('hidden');
-      $('album-view').classList.remove('hidden');
+    $('home-view').classList.toggle('hidden', state.view !== 'home');
+    $('album-view').classList.toggle('hidden', state.view !== 'album');
+    $('final-note-view').classList.toggle('hidden', state.view !== 'final-note');
+
+    if (state.view === 'album') {
       renderAlbumPage();
     }
+    syncSongForView();
   }
 
   // Render 10-Page Album
@@ -347,7 +364,9 @@
 
     // Pagination buttons & dots
     $('prev-page-btn').disabled = pageNum <= 1;
-    $('next-page-btn').disabled = pageNum >= 10;
+    const nextBtn = $('next-page-btn');
+    nextBtn.disabled = false;
+    nextBtn.textContent = pageNum >= 10 ? 'One Last Note ♡ →' : 'Next Page →';
 
     const dots = $('page-dots');
     dots.innerHTML = '';
@@ -692,7 +711,10 @@
     });
     $('next-page-btn').addEventListener('click', () => {
       if (state.currentPage < 10) showAlbum(state.currentPage + 1);
+      else showFinalNote();
     });
+    $('final-back-album-btn').addEventListener('click', () => showAlbum(10));
+    $('final-back-home-btn').addEventListener('click', showHome);
 
     // Editable Page Title
     $('edit-page-title-btn').addEventListener('click', () => {
@@ -719,30 +741,6 @@
       if (idx >= 0) state.album.pages[idx] = res.page;
       renderAlbumPage();
     });
-
-    // Music Toggle (never autoplays)
-    function handleMusicToggle() {
-      const playing = window.romanticMusic.toggle();
-      $('music-toggle-btn').classList.toggle('playing', playing);
-      $('music-toggle-btn').setAttribute('aria-pressed', String(playing));
-      $('music-label').textContent = playing ? 'Pause Music' : 'Play Music';
-
-      const homeBtn = $('home-music-btn');
-      const homeLabel = $('home-music-label');
-      if (homeBtn && homeLabel) {
-        homeBtn.classList.toggle('playing', playing);
-        homeBtn.setAttribute('aria-pressed', String(playing));
-        const songName = state.album?.music?.name || 'Our Song';
-        homeLabel.textContent = playing
-          ? `Pause ${songName} ♡`
-          : `Play Our Song — ${songName} ♡`;
-      }
-    }
-
-    $('music-toggle-btn').addEventListener('click', handleMusicToggle);
-    if ($('home-music-btn')) {
-      $('home-music-btn').addEventListener('click', handleMusicToggle);
-    }
 
     // Lightbox
     $('lightbox-close-btn').addEventListener('click', closeLightbox);

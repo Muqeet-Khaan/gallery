@@ -320,6 +320,7 @@ function publicAlbumPayload(album) {
     pages: album.pages,
     media: album.media,
     music: album.music,
+    albumMusic: album.albumMusic || null,
     privacy: {
       enabled: Boolean(album.privacy && album.privacy.enabled),
       hasPasscode: Boolean(album.privacy && album.privacy.passcodeHash),
