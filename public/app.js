@@ -721,12 +721,28 @@
     });
 
     // Music Toggle (never autoplays)
-    $('music-toggle-btn').addEventListener('click', () => {
+    function handleMusicToggle() {
       const playing = window.romanticMusic.toggle();
       $('music-toggle-btn').classList.toggle('playing', playing);
       $('music-toggle-btn').setAttribute('aria-pressed', String(playing));
       $('music-label').textContent = playing ? 'Pause Music' : 'Play Music';
-    });
+
+      const homeBtn = $('home-music-btn');
+      const homeLabel = $('home-music-label');
+      if (homeBtn && homeLabel) {
+        homeBtn.classList.toggle('playing', playing);
+        homeBtn.setAttribute('aria-pressed', String(playing));
+        const songName = state.album?.music?.name || 'Our Song';
+        homeLabel.textContent = playing
+          ? `Pause ${songName} ♡`
+          : `Play Our Song — ${songName} ♡`;
+      }
+    }
+
+    $('music-toggle-btn').addEventListener('click', handleMusicToggle);
+    if ($('home-music-btn')) {
+      $('home-music-btn').addEventListener('click', handleMusicToggle);
+    }
 
     // Lightbox
     $('lightbox-close-btn').addEventListener('click', closeLightbox);

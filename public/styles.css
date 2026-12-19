@@ -331,6 +331,18 @@ body {
   background: var(--pastel-pink);
 }
 
+.home-song-bar {
+  display: flex;
+  justify-content: center;
+  margin: -14px 0 30px;
+}
+
+.home-song-btn {
+  padding: 10px 22px;
+  font-size: 0.96rem;
+  box-shadow: var(--soft-shadow);
+}
+
 /* HOMEPAGE — THE LOVE LETTER */
 .home-view {
   max-width: 860px;
